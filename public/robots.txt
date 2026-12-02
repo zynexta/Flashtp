@@ -1,5 +1,7 @@
+User-agent: meta-externalagent
+Disallow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://flashtp.com/sitemap.xml
-
+Sitemap: https://www.flashtp.com/sitemap.xml

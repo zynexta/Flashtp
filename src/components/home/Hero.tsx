@@ -187,20 +187,16 @@ export const Hero: React.FC = () => {
               )}
               aria-hidden={!isActive}
             >
-              {/* Mobile View: Dedicated Vertical Full-Length Portrait Image (Zero Black Spaces) */}
-              <img
-                src={slide.mobileImage || slide.image}
-                alt={slide.alt}
-                className="w-full h-full object-cover object-center sm:hidden"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
-              {/* Tablet & Desktop View: Landscape High-Res Hero Banner */}
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className={cn('w-full h-full object-cover hidden sm:block', slide.positionClass)}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
+              {/* Responsive Picture: Single image element prevents duplicate mobile + desktop downloads */}
+              <picture className="w-full h-full block">
+                <source media="(min-width: 640px)" srcSet={slide.image} />
+                <img
+                  src={slide.mobileImage || slide.image}
+                  alt={slide.alt}
+                  className={cn('w-full h-full object-cover max-sm:object-center', slide.positionClass)}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                />
+              </picture>
             </div>
           );
         })}
