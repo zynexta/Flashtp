@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -48,7 +48,6 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const Hero: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const totalSlides = HERO_SLIDES.length;
 
@@ -64,38 +63,16 @@ export const Hero: React.FC = () => {
     });
   }, []);
 
-  // Continuous auto-play timer (transitions every 4.5 seconds)
-  const startTimer = useCallback(() => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-    timerRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % totalSlides);
-    }, 4500);
-  }, [totalSlides]);
-
-  useEffect(() => {
-    startTimer();
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-    };
-  }, [startTimer]);
-
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
-    startTimer();
   };
 
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
-    startTimer();
   };
 
   const goToSlide = (idx: number) => {
     setCurrentIndex(idx);
-    startTimer();
   };
 
   // Keyboard navigation
